@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seminar Topic Registration</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--tx:#201b1b;--mut:#6b6260;--pri:#7b1e2b;--pri2:#5a1420;--gold:#b08d3c;--bd:#e4ddd3;--tint:#f4ece7;--bad:#b3261e;--ok:#1f6b45}
+@media(prefers-color-scheme:dark){:root{--bg:#161213;--card:#201a1b;--tx:#efe8e6;--mut:#a89d9a;--pri:#c4505f;--pri2:#a33b49;--gold:#d4b05a;--bd:#3a2f30;--tint:#2a2022;--bad:#ff8a80;--ok:#5fc08f}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+.top{background:linear-gradient(135deg,#4d1019,#7b1e2b);color:#fff}
+.hd{max-width:900px;margin:auto;padding:16px 14px;display:flex;gap:14px;align-items:center}
+.hd img{height:64px;width:auto}
+.col{font:700 19px/1.2 Georgia,"Times New Roman",serif;letter-spacing:.04em;text-transform:uppercase}
+.dept{font-size:12px;opacity:.92;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+.gold{height:4px;background:linear-gradient(90deg,#b08d3c,#e3c878,#b08d3c)}
+.wrap{max-width:900px;margin:auto;padding:18px 14px 6px}
+.title h1{font:700 24px Georgia,"Times New Roman",serif;color:var(--pri);margin:0 0 2px}
+h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--pri);border-radius:6px;padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(60,20,25,.07)}
+.card h2{font:700 17px Georgia,"Times New Roman",serif;color:var(--pri);padding-bottom:8px;border-bottom:1px solid var(--bd);margin-bottom:12px}
+label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 5px}
+input,select,button{font:inherit;border-radius:4px;border:1px solid #cfc6ba;padding:10px 12px;background:var(--card);color:var(--tx);width:100%}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+button{background:var(--pri);color:#fff;border:0;font-weight:600;letter-spacing:.02em;cursor:pointer;width:auto;padding:10px 18px}
+button:hover{background:var(--pri2)}
+button.s{background:transparent;color:var(--pri);border:1px solid var(--pri)}button.s:hover{background:var(--tint)}
+button.d{background:var(--bad)}button.m{padding:5px 10px;font-size:13px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.row>*{flex:1 1 140px}
+.who{font-size:13px;min-height:18px;margin-top:4px}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.badge{display:inline-block;padding:3px 12px;border-radius:3px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.b-on{background:#e1f1e8;color:#14532d}.b-off{background:#fbe4e1;color:#8c1d18}
+.steps ol{margin:0;padding-left:20px;color:var(--mut);font-size:14px}.steps li{margin:3px 0}
+.t{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--bd);border-radius:4px;margin-bottom:6px;cursor:pointer}
+.t:hover{background:var(--tint)}
+.t input{width:auto;margin-top:4px;accent-color:var(--pri)}.t.off{opacity:.45;cursor:not-allowed;text-decoration:line-through}
+.t em{margin-left:auto;font-size:11px;color:var(--bad);font-style:normal;white-space:nowrap;text-transform:uppercase;letter-spacing:.05em}
+.t:has(input:checked){border-color:var(--pri);background:var(--tint)}
+.slip{border:3px double var(--gold);border-top:3px double var(--gold);border-radius:6px;padding:20px;text-align:center}
+.slip .id{font:700 22px monospace;color:var(--pri);letter-spacing:.08em}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:var(--tint);color:var(--pri);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+th,td{border-bottom:1px solid var(--bd);padding:8px;text-align:left;vertical-align:top}
+.stats{display:flex;gap:8px;flex-wrap:wrap}.stats div{flex:1 1 70px;text-align:center;background:var(--tint);border-radius:4px;padding:8px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.stats b{font:700 22px Georgia,serif;display:block;color:var(--pri)}
+.hide{display:none}a{color:var(--pri)}
+footer{background:#3b0e15;color:#e9dcd9;text-align:center;font-size:12.5px;padding:18px 10px;margin-top:22px;border-top:4px solid var(--gold)}
+footer a{color:#e3c878}footer i{font-family:Georgia,serif;letter-spacing:.12em}
+@media(max-width:560px){.col{font-size:15px}.hd img{height:48px}.title h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="hd"><img id="logo" src="logo.png" alt="Loyola College" onerror="this.remove()">
+<div><div class="col">Loyola College (Autonomous), Chennai &ndash; 600 034</div>
+<div class="dept">PG &amp; Research Department of Advanced Zoology and Biotechnology</div></div></div><div class="gold"></div></header>
+<div class="wrap">
+<div class="title"><h1>Seminar Topic Registration</h1>
+<div class="sub">UAZ4MC01 &middot; Environmental Biology (MC-Theory) &middot; II UG (25-UAZ) &middot; Academic Year 2026&ndash;2027</div></div>
+
+<!-- STUDENT -->
+<div id="stu">
+  <div id="regView">
+    <div class="card" id="banner"></div>
+    <div class="card steps"><h2>Instructions</h2><ol><li>Enter your register number and your partner&rsquo;s (teams of two).</li><li>Select one available topic. Topics already taken are disabled.</li><li>Confirm. The topic is locked for your team and cannot be changed.</li><li>After registering, upload your PowerPoint under &ldquo;My team&rdquo;.</li></ol></div>
+    <div class="card">
+      <h2>Register your team (2 students)</h2>
+      <label class="f">Your register number</label>
+      <input id="r1" placeholder="25-UAZ-001" autocapitalize="characters" autocomplete="off">
+      <div class="who" id="w1"></div>
+      <label class="f">Partner's register number</label>
+      <input id="r2" placeholder="25-UAZ-002" autocapitalize="characters" autocomplete="off">
+      <div class="who" id="w2"></div>
+      <label class="f">Choose a topic (no changes after confirming)</label>
+      <div id="topics"></div>
+      <div class="who bad" id="serr"></div>
+      <button id="go" style="width:100%;margin-top:8px">Confirm registration</button>
+    </div>
+    <div class="card">
+      <h2>My team, seminar date &amp; PPT upload</h2>
+      <div class="row" style="margin-top:0"><input id="cr" placeholder="25-UAZ-001" autocapitalize="characters"><button class="s" id="chk">Check</button></div>
+      <div id="cres" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div id="confView" class="hide"></div>
+</div>
+
+<!-- ADMIN -->
+<div id="adm" class="hide">
+  <div id="login" class="card">
+    <h2>Admin login</h2>
+    <label class="f">Role</label>
+    <select id="role"><option value="admin">Admin</option><option value="leader">Class Leader</option><option value="staff">Staff In-charge</option></select>
+    <label class="f">Passcode</label><input id="pass" type="password">
+    <div class="who bad" id="lerr"></div>
+    <button id="lbtn" style="margin-top:8px">Login</button>
+  </div>
+  <div id="panel" class="hide"></div>
+</div>
+
+</div>
+<footer><br>Loyola College (Autonomous), Chennai &ndash; 600 034 &middot; Department of Advanced Zoology and Biotechnology<br><a href="#" id="sw">Admin</a></footer>
+
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbzCAXb_K-CnNCGo1q6xfiiIwKqCW_TLD5mNJ_VwKkOiVWcPKV6PC1ZR7Oytb92f4TC-/exec';   // Apps Script web app URL
+const $ = i => document.getElementById(i);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = t => t ? new Date(+t).toLocaleString('en-IN', {dateStyle:'medium', timeStyle:'short'}) : '—';
+const toLocal = t => t ? new Date(+t - new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16) : '';
+async function api(b){
+  const r = await fetch(API, {method:'POST', body:JSON.stringify(b)});
+  const j = await r.json(); if(!j.ok) throw new Error(j.error); return j;
+}
+function route(){
+  const a = location.hash === '#admin';
+  $('stu').classList.toggle('hide', a); $('adm').classList.toggle('hide', !a);
+  $('sw').textContent = a ? 'Student page' : 'Admin'; $('sw').href = a ? '#' : '#admin';
+}
+addEventListener('hashchange', route); route();
+
+/* ---------- STUDENT ---------- */
+let ST = null, sel = null;
+async function load(){
+  try{ ST = await api({action:'state'}); drawStudent(); }
+  catch(e){ $('banner').innerHTML = '<span class="bad">Cannot reach server: '+esc(e.message)+'</span>'; }
+}
+function drawStudent(){
+  const s = ST;
+  let note = s.mode==='auto' ? (s.open ? 'Closes '+fmt(s.closeAt) : (s.openAt && Date.now()<s.openAt ? 'Opens '+fmt(s.openAt) : 'Registration has ended')) : '';
+  $('banner').innerHTML = '<span class="badge '+(s.open?'b-on':'b-off')+'">'+(s.open?'Registration OPEN':'Registration CLOSED')+'</span> '
+    + '<span class="sub">'+esc(note)+' · '+s.teams+'/'+s.total+' teams registered</span>';
+  $('topics').innerHTML = s.topics.map(t =>
+    '<label class="t '+(t.taken?'off':'')+'"><input type="radio" name="tp" value="'+t.no+'" '+(t.taken?'disabled':'')+(sel==t.no&&!t.taken?' checked':'')+'><span>'+t.no+'. '+esc(t.name)+'</span>'+(t.taken?'<em>Taken</em>':'')+'</label>').join('');
+  $('go').disabled = !s.open;
+}
+$('topics').addEventListener('change', e => sel = e.target.value);
+async function who(inp, out, other){
+  const el = $(out), v = $(inp).value.trim(); if(!v){ el.textContent=''; return; }
+  try{
+    const r = await api({action:'lookup', reg:v}); $(inp).value = r.reg;
+    el.className = 'who ' + (r.team ? 'bad' : 'ok');
+    el.textContent = r.name + (r.team ? ' — already in a team ('+r.team.topic+')' : ' ✓');
+  }catch(e){ el.className='who bad'; el.textContent = e.message; }
+}
+$('r1').onchange = () => who('r1','w1'); $('r2').onchange = () => who('r2','w2');
+$('go').onclick = async () => {
+  $('serr').textContent = '';
+  if(!sel) return $('serr').textContent = 'Please choose a topic.';
+  const b = $('go'); b.disabled = true; b.textContent = 'Registering…';
+  try{
+    const r = await api({action:'register', reg1:$('r1').value, reg2:$('r2').value, topicNo:sel});
+    showConfirm(r.team);
+  }catch(e){ $('serr').textContent = e.message; load(); }
+  b.textContent = 'Confirm registration'; b.disabled = false;
+};
+function showConfirm(t){
+  $('regView').classList.add('hide'); const c = $('confView'); c.classList.remove('hide');
+  c.innerHTML = '<div class="card slip"><div class="ok" style="font-weight:700">✓ Registration confirmed</div>'
+   + '<div class="id">'+t.id+'</div><h2 style="margin-top:10px">'+esc(t.topic)+'</h2>'
+   + '<p>'+esc(t.m1.name)+'<br><b>'+t.m1.reg+'</b></p><p>'+esc(t.m2.name)+'<br><b>'+t.m2.reg+'</b></p>'
+   + '<div class="sub">'+fmt(t.time)+'</div></div>'
+   + '<div class="row"><button id="sp">Save as PDF</button><button class="s" id="dn">Done</button></div>'
+   + '<p class="sub">Tip: take a screenshot of this screen as proof.</p>';
+  $('sp').onclick = () => slipPdf(t);
+  $('dn').onclick = () => { c.classList.add('hide'); $('regView').classList.remove('hide'); sel=null; ['r1','r2'].forEach(i=>$(i).value=''); ['w1','w2'].forEach(i=>$(i).textContent=''); load(); };
+}
+function slipPdf(t){
+  const d = new jspdf.jsPDF(); pdfHead(d, 'Seminar Topic Confirmation');
+  d.autoTable({startY:50, theme:'grid', styles:{fontSize:10, cellPadding:3}, body:[['Registration ID',t.id],['Topic',t.topicNo+'. '+t.topic],['Member 1',t.m1.reg+'  '+t.m1.name],['Member 2',t.m2.reg+'  '+t.m2.name],['Registered on',fmt(t.time)]], columnStyles:{0:{fontStyle:'bold',cellWidth:42,fillColor:[244,236,231]}}});
+  pdfFoot(d, false); d.save('Confirmation_'+t.id+'.pdf');
+}
+let MY = null;
+const fmtD = d => d ? new Date(d+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',weekday:'short'}) : '—';
+$('chk').onclick = async () => {
+  try{ MY = await api({action:'lookup', reg:$('cr').value}); $('cr').value = MY.reg; drawMy(); }
+  catch(e){ MY = null; $('cres').innerHTML = '<span class="bad">'+esc(e.message)+'</span>'; }
+};
+function drawMy(msg){
+  const r = MY, t = r.team, o = $('cres');
+  if(!t){ o.innerHTML = esc(r.name)+' — not registered yet.'; return; }
+  const done = t.status === 'Completed', late = ST && ST.pptDeadline && Date.now() > ST.pptDeadline;
+  let h = '<b>'+esc(r.name)+'</b><br>Team '+t.id+' · Topic '+t.topicNo+': '+esc(t.topic)+'<br>Partner: '+esc(t.m1.reg===r.reg ? t.m2.name : t.m1.name)
+    + '<br>Seminar date: <b>'+(t.date ? fmtD(t.date) : 'Not scheduled yet')+'</b> · <span class="badge '+(done?'b-on':'b-off')+'">'+t.status+'</span><hr style="border:0;border-top:1px solid var(--bd)">'
+    + (t.hasPpt ? 'PPT uploaded: <b>'+esc(t.pptName)+'</b> ('+fmt(t.pptAt)+')' : '<span class="bad">No PPT uploaded yet.</span>');
+  if(done) h += '<div class="sub">Seminar completed. Uploads are closed.</div>';
+  else if(late) h += '<div class="sub bad">Upload deadline has passed.</div>';
+  else h += '<label class="f">'+(t.hasPpt ? 'Replace PPT' : 'Upload PPT')+' (.ppt / .pptx, max 15 MB'+(ST && ST.pptDeadline ? ', deadline '+fmt(ST.pptDeadline) : '')+')</label>'
+    + '<input type="file" id="pf" accept=".ppt,.pptx"><button style="margin-top:8px" id="pup">Upload</button>';
+  h += '<div class="who '+(msg && msg.ok ? 'ok' : 'bad')+'" id="pmsg">'+esc(msg ? msg.t : '')+'</div>';
+  o.innerHTML = h;
+  if($('pup')) $('pup').onclick = uploadPpt;
+}
+async function uploadPpt(){
+  const f = $('pf').files[0], m = $('pmsg'); m.className = 'who';
+  if(!f) return m.textContent = 'Choose a file first.';
+  if(!/\.pptx?$/i.test(f.name)) return m.textContent = 'Only .ppt or .pptx files are allowed.';
+  if(f.size > 15*1048576) return m.textContent = 'File is larger than 15 MB.';
+  $('pup').disabled = true; m.textContent = 'Uploading… please wait, do not close this page.';
+  try{
+    const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result.split(',')[1]); fr.onerror = rej; fr.readAsDataURL(f); });
+    const r = await api({action:'upload', reg:MY.reg, name:f.name, b64});
+    MY.team = r.team; drawMy({ok:true, t:'Uploaded successfully ✓'});
+  }catch(e){ $('pup').disabled = false; m.className = 'who bad'; m.textContent = e.message; }
+}
+load(); setInterval(()=>{ if(!$('regView').classList.contains('hide') && !document.hidden) load(); }, 20000);
+
+/* ---------- ADMIN ---------- */
+let A = null, O = null, PLAN = null, PMODE = 'random';
+const adm = (op, x={}) => api({action:'admin', role:A.role, pass:A.pass, op, ...x});
+async function refresh(){ O = await adm('overview'); drawAdmin(); }
+async function act(fn){ try{ await fn(); await refresh(); }catch(e){ alert(e.message); } }
+$('lbtn').onclick = async () => {
+  A = {role:$('role').value, pass:$('pass').value}; $('lerr').textContent = '';
+  try{ await refresh(); $('login').classList.add('hide'); $('panel').classList.remove('hide'); }
+  catch(e){ A = null; $('lerr').textContent = e.message; }
+};
+const can = p => O.perms.includes(p);
+function drawAdmin(){
+  const s = O.settings, free = O.topics.filter(t=>!t.team);
+  const roleName = {admin:'Admin', leader:'Class Leader', staff:'Staff In-charge'}[O.role];
+  let h = '<div class="card"><div class="row" style="margin:0;align-items:center"><b>'+roleName+'</b><button class="s m" onclick="refresh().catch(e=>alert(e.message))">Refresh</button><button class="s m" onclick="location.reload()">Logout</button></div>'
+   + '<div class="stats" style="margin-top:10px"><div><b>'+O.teams.length+'</b>Teams</div><div><b>'+O.unreg.length+'</b>Unregistered</div><div><b>'+free.length+'</b>Free topics</div><div><b>'+O.teams.filter(t=>t.status==='Completed').length+'</b>Completed</div><div><b>'+O.teams.filter(t=>t.pptUrl).length+'</b>PPTs</div></div></div>';
+
+  if(can('settings')) h += '<div class="card"><h2>Registration window</h2>'
+   + '<label class="f">Mode</label><select id="sm"><option value="auto">Auto (use open/close time)</option><option value="open">Open now (manual)</option><option value="closed">Closed (manual)</option></select>'
+   + '<label class="f">Open time</label><input type="datetime-local" id="so" value="'+toLocal(s.openAt)+'">'
+   + '<label class="f">Close time</label><input type="datetime-local" id="sc" value="'+toLocal(s.closeAt)+'">'
+   + '<label class="f">PPT upload deadline (optional)</label><input type="datetime-local" id="sdl" value="'+toLocal(s.pptDeadline)+'">'
+   + '<button style="margin-top:10px" id="ssave">Save</button></div>';
+
+  h += '<div class="card"><h2>Topics &amp; teams</h2>'+(O.folderUrl ? '<div class="sub">PPT folder: <a target="_blank" href="'+O.folderUrl+'">open in Google Drive</a></div>' : '')
+   + '<div class="scroll"><table><tr><th>#</th><th>Topic</th><th>Team</th><th>Seminar</th><th></th></tr>'
+   + O.topics.map(t => { const g = t.team;
+      if(!g) return `<tr><td>${t.no}</td><td>${esc(t.name)}</td><td><i>free</i></td><td></td><td></td></tr>`;
+      return `<tr><td>${t.no}</td><td>${esc(t.name)}</td><td>${esc(g.m1.reg)} ${esc(g.m1.name)}<br>${esc(g.m2.reg)} ${esc(g.m2.name)}<br><small>${g.id} · ${g.source}</small></td><td>${dstat(g)}</td><td>`
+       + (can('schedule') ? `<button class="m s" onclick="setDt('${g.id}')">Date</button> ` : '')
+       + (can('complete') ? `<button class="m s" onclick="markDone('${g.id}',${g.status==='Completed'})">${g.status==='Completed' ? 'Undo' : 'Done'}</button> ` : '')
+       + (can('teams') ? `<button class="m s" onclick="mv('${g.id}')">Move</button> <button class="m d" onclick="rm('${g.id}')">Remove</button>` : '') + '</td></tr>'; }).join('')
+   + '</table></div></div>';
+
+  if(can('teams')) h += '<div class="card"><h2>Add team manually</h2><input id="ar1" placeholder="Member 1: 25-UAZ-001"><input id="ar2" placeholder="Member 2: 25-UAZ-002" style="margin-top:8px">'
+   + '<select id="at" style="margin-top:8px">'+free.map(t=>'<option value="'+t.no+'">'+t.no+'. '+esc(t.name.slice(0,60))+'</option>').join('')+'</select>'
+   + '<button style="margin-top:8px" id="aadd">Add team</button></div>';
+
+  h += '<div class="card"><h2>Not yet registered ('+O.unreg.length+')</h2><div class="sub">'+(O.unreg.map(u=>esc(u.reg.slice(-3))+' '+esc(u.name)).join(' · ')||'Everyone is registered 🎉')+'</div></div>';
+
+  if(can('allot')) h += '<div class="card"><h2>Auto-allot</h2><div class="sub">Pairs unregistered students and gives them the remaining topics. Preview first.</div>'
+   + '<select id="pm"><option value="random">Random</option><option value="order">By register number order</option></select>'
+   + '<div class="row"><button id="pv">Preview</button><button class="s" id="pa" '+(PLAN?'':'disabled')+'>Apply this plan</button></div><div id="plan" class="scroll" style="margin-top:10px"></div></div>';
+
+  if(can('schedule')) h += '<div class="card"><h2>Seminar dates</h2><div class="sub">Auto-schedules teams that have no date yet. For one team use the Date button in the table.</div>'
+   + '<label class="f">Start date</label><input type="date" id="sch_start">'
+   + '<label class="f">Teams per day</label><input type="number" id="sch_per" min="1" value="3">'
+   + '<label class="f">Order</label><select id="sch_ord"><option value="topic">By topic number</option><option value="random">Random</option></select>'
+   + '<label class="f">Holidays to skip (YYYY-MM-DD, comma separated)</label><input id="sch_off">'
+   + '<label class="f"><input type="checkbox" id="sch_sun" checked style="width:auto"> Skip Sundays</label>'
+   + '<div class="row"><button id="sch_pv">Preview</button><button class="s" id="sch_ap" disabled>Apply dates</button></div><div id="sch_plan" class="scroll" style="margin-top:10px"></div></div>';
+
+  h += '<div class="card"><h2>PDF reports</h2><div class="row" style="margin-top:0"><button onclick="pdf(\'topic\')">By topic</button><button onclick="pdf(\'reg\')">By register no.</button><button onclick="pdf(\'schedule\')">Schedule &amp; status</button></div></div>';
+
+  if(can('log')) h += '<div class="card"><h2>Activity log</h2><div class="scroll" style="max-height:340px;overflow-y:auto"><table><tr><th>Time</th><th>Who</th><th>Action</th><th>Details</th></tr>'
+   + (O.log||[]).map(l=>'<tr><td>'+fmt(l.time)+'</td><td>'+esc(l.actor)+'</td><td>'+esc(l.action)+'</td><td>'+esc(l.details)+'</td></tr>').join('')+'</table></div></div>';
+
+  if(can('reset')) h += '<div class="card"><h2>Danger zone</h2><button class="d" id="rst">Reset all registrations</button></div>';
+  $('panel').innerHTML = h;
+
+  if($('sm')){ $('sm').value = s.mode; $('ssave').onclick = () => act(() => adm('settings', {mode:$('sm').value, openAt:$('so').value ? new Date($('so').value).getTime() : '', closeAt:$('sc').value ? new Date($('sc').value).getTime() : '', pptDeadline:$('sdl').value ? new Date($('sdl').value).getTime() : ''}).then(()=>alert('Saved'))); }
+  if($('aadd')) $('aadd').onclick = () => act(() => adm('addTeam', {reg1:$('ar1').value, reg2:$('ar2').value, topicNo:$('at').value}));
+  if($('pv')){ $('pm').value = PMODE; $('pv').onclick = preview; $('pa').onclick = apply; if(PLAN) showPlan(); }
+  if($('sch_pv')){
+    ['start','per','ord','off'].forEach(k => { if(SV[k] !== undefined) $('sch_'+k).value = SV[k]; });
+    if(SV.sun !== undefined) $('sch_sun').checked = SV.sun;
+    $('sch_pv').onclick = schPreview; $('sch_ap').onclick = schApply; $('sch_ap').disabled = !SPLAN; if(SPLAN) showSplan();
+  }
+  if($('rst')) $('rst').onclick = () => { if(prompt('Type RESET to delete ALL registrations') === 'RESET') act(() => adm('reset')); };
+}
+let SPLAN = null, SV = {};
+const dstat = g => '<small>'+(g.date ? fmtD(g.date) : 'No date')+'<br>'+(g.status==='Completed' ? '<b class="ok">Completed</b>' : 'Pending')+(g.remarks ? ' · '+esc(g.remarks) : '')+'<br>'
+  + (g.pptUrl ? '<a target="_blank" href="'+esc(g.pptUrl)+'">'+esc(g.pptName)+'</a>' : '<span class="bad">No PPT</span>')+'</small>';
+const setDt = id => { const v = prompt('Seminar date (YYYY-MM-DD). Leave blank to clear:'); if(v !== null) act(() => adm('setDate', {id, date:v.trim()})); };
+const markDone = (id, undo) => {
+  if(undo){ if(confirm('Mark this seminar as NOT completed?')) act(() => adm('complete', {id, done:false})); }
+  else { const r = prompt('Remarks (optional):', ''); if(r !== null) act(() => adm('complete', {id, done:true, remarks:r})); }
+};
+async function schPreview(){
+  SV = {start:$('sch_start').value, per:$('sch_per').value, ord:$('sch_ord').value, off:$('sch_off').value, sun:$('sch_sun').checked};
+  try{ SPLAN = (await adm('schedPreview', {start:SV.start, perDay:SV.per, order:SV.ord, off:SV.off, skipSun:SV.sun})).plan; $('sch_ap').disabled = false; showSplan(); }
+  catch(e){ SPLAN = null; $('sch_ap').disabled = true; $('sch_plan').innerHTML = '<span class="bad">'+esc(e.message)+'</span>'; }
+}
+function showSplan(){ $('sch_plan').innerHTML = '<table><tr><th>Date</th><th>Topic</th></tr>'+SPLAN.map(p=>'<tr><td>'+fmtD(p.date)+'</td><td>'+p.topicNo+'. '+esc(p.topic)+'</td></tr>').join('')+'</table>'; }
+function schApply(){ if(SPLAN && confirm('Apply dates to '+SPLAN.length+' teams?')) act(async () => { await adm('schedApply', {plan:SPLAN}); SPLAN = null; }); }
+const rm = id => confirm('Remove team '+id+'?') && act(() => adm('removeTeam', {id}));
+const mv = id => { const n = prompt('Move to topic number (if taken, topics are swapped):'); if(n) act(() => adm('moveTeam', {id, topicNo:n})); };
+async function preview(){
+  PMODE = $('pm').value;
+  try{ PLAN = (await adm('preview', {mode:PMODE})).plan; $('pa').disabled = false; showPlan(); }catch(e){ PLAN = null; $('pa').disabled = true; $('plan').innerHTML = '<span class="bad">'+esc(e.message)+'</span>'; }
+}
+function showPlan(){
+  $('plan').innerHTML = '<table><tr><th>Topic</th><th>Members</th></tr>'+PLAN.map(p=>'<tr><td>'+p.topicNo+'. '+esc(p.topic)+'</td><td>'+esc(p.reg1)+' '+esc(p.name1)+'<br>'+esc(p.reg2)+' '+esc(p.name2)+'</td></tr>').join('')+'</table>';
+}
+function apply(){
+  if(!PLAN || !confirm('Apply this allotment for '+PLAN.length+' teams?')) return;
+  act(async () => { await adm('apply', {plan:PLAN, mode:PMODE}); PLAN = null; });
+}
+
+/* ---------- PDFs ---------- */
+let LOGO = null;
+fetch('logo.png').then(r => r.ok ? r.blob() : Promise.reject()).then(b => new Promise(res => { const f = new FileReader(); f.onload = () => res(f.result); f.readAsDataURL(b); })).then(u => LOGO = u).catch(() => {});
+const MAROON = [123,30,43], GOLD = [176,141,60];
+function pdfHead(d, sub){
+  const W = d.internal.pageSize.getWidth();
+  if(LOGO){ try{ d.addImage(LOGO, 'PNG', 14, 8, 20, 20); }catch(e){} }
+  d.setTextColor(...MAROON).setFont('times','bold').setFontSize(15).text('LOYOLA COLLEGE (AUTONOMOUS), CHENNAI - 600 034', W/2, 15, {align:'center'});
+  d.setFontSize(10.5).text('PG & RESEARCH DEPARTMENT OF ADVANCED ZOOLOGY AND BIOTECHNOLOGY', W/2, 21, {align:'center'});
+  d.setTextColor(40).setFont('times','normal').setFontSize(10).text('UAZ4MC01 - ENVIRONMENTAL BIOLOGY (MC-THEORY)   |   CLASS: II UG - 25UAZ BATCH   |   A.Y. 2026-2027', W/2, 27, {align:'center'});
+  d.setDrawColor(...MAROON).setLineWidth(.6).line(14, 31, W-14, 31); d.setDrawColor(...GOLD).setLineWidth(.3).line(14, 32.4, W-14, 32.4);
+  d.setTextColor(0).setFont('times','bold').setFontSize(12).text(sub.toUpperCase(), W/2, 39, {align:'center'});
+  d.setFont('times','normal').setFontSize(8.5).setTextColor(100).text('Generated: '+new Date().toLocaleString('en-IN'), W-14, 44, {align:'right'}); d.setTextColor(0);
+}
+function pdfFoot(d, sig = true){
+  const W = d.internal.pageSize.getWidth(), H = d.internal.pageSize.getHeight();
+  if(sig){
+    let y = d.lastAutoTable.finalY + 30; if(y > H - 28){ d.addPage(); y = 40; }
+    d.setFont('times','normal').setFontSize(10).setTextColor(0).setDrawColor(0).setLineWidth(.2);
+    [['Class Leader', .2], ['Staff In-charge', .5], ['Head of the Department', .8]].forEach(([t, p]) => { d.line(W*p-28, y, W*p+28, y); d.text(t, W*p, y+5, {align:'center'}); });
+  }
+  const n = d.getNumberOfPages();
+  for(let i = 1; i <= n; i++){ d.setPage(i); d.setFont('times','italic').setFontSize(8).setTextColor(110).text('Loyola College (Autonomous), Chennai  |  Page '+i+' of '+n, W/2, H-8, {align:'center'}); }
+}
+function pdf(kind){
+  const d = new jspdf.jsPDF({orientation: kind==='schedule' ? 'l' : 'p'}), st = {fontSize:9, cellPadding:2}, hd = {fillColor:MAROON, font:'helvetica'};
+  const dd = g => g && g.date ? fmtD(g.date) : '-';
+  if(kind === 'topic'){
+    pdfHead(d, 'Seminar Topic Allotment - Topic-wise');
+    d.autoTable({startY:48, styles:st, headStyles:hd, head:[['S.No','Topic','Member 1','Member 2','Seminar date']],
+      body:O.topics.map(t=>[t.no, t.name, t.team ? t.team.m1.reg+'\n'+t.team.m1.name : '-', t.team ? t.team.m2.reg+'\n'+t.team.m2.name : '-', dd(t.team)]),
+      columnStyles:{0:{cellWidth:10},1:{cellWidth:54}}});
+    if(O.unreg.length){
+      d.setFont(undefined,'bold').text('Not allotted ('+O.unreg.length+')', 14, d.lastAutoTable.finalY+8);
+      d.autoTable({startY:d.lastAutoTable.finalY+11, styles:st, headStyles:hd, head:[['Reg. No','Name']], body:O.unreg.map(u=>[u.reg,u.name])});
+    }
+  } else if(kind === 'schedule'){
+    pdfHead(d, 'Seminar Schedule and Completion Status');
+    const rows = O.teams.slice().sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999') || a.topicNo-b.topicNo);
+    d.autoTable({startY:48, styles:st, headStyles:hd, head:[['S.No','Date','Topic','Members','PPT','Status','Remarks']],
+      body:rows.map((g,i)=>[i+1, dd(g), g.topicNo+'. '+g.topic, g.m1.reg+' '+g.m1.name+'\n'+g.m2.reg+' '+g.m2.name, g.pptName ? 'Yes' : 'No', g.status, g.remarks||'']),
+      columnStyles:{0:{cellWidth:12},2:{cellWidth:78}}});
+  } else {
+    pdfHead(d, 'Seminar Topic Allotment - Register Number-wise');
+    const by = {}; O.teams.forEach(t => { by[t.m1.reg] = [t, t.m2]; by[t.m2.reg] = [t, t.m1]; });
+    d.autoTable({startY:48, styles:st, headStyles:hd, head:[['S.No','Reg. No','Name','Topic','Partner','Date']],
+      body:O.roster.slice().sort((a,b)=>a.reg.localeCompare(b.reg)).map((r,i)=>{ const x = by[r.reg]; return [i+1, r.reg, r.name, x ? x[0].topicNo+'. '+x[0].topic : 'Not allotted', x ? x[1].name : '-', x ? dd(x[0]) : '-']; }),
+      columnStyles:{0:{cellWidth:10},3:{cellWidth:56}}});
+  }
+  pdfFoot(d);
+  d.save(kind==='topic' ? 'Seminar_by_topic.pdf' : kind==='schedule' ? 'Seminar_schedule_status.pdf' : 'Seminar_by_regno.pdf');
+  adm('pdflog', {kind}).catch(()=>{});
+}
+</script>
+</body>
+</html>
